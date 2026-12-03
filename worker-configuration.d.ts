@@ -14,11 +14,14 @@ declare namespace Cloudflare {
 	interface Env extends __BaseEnv_Env {}
 }
 interface Env extends __BaseEnv_Env {}
-type StringifyValues<EnvType extends Record<string, unknown>> = {
+type S
+tringifyValues<EnvType extends Record<string, unknown>> = {
 	[Binding in keyof EnvType]: EnvType[Binding] extends string ? EnvType[Binding] : string;
 };
 declare namespace NodeJS {
-	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "MERCHANT_NAME" | "SEED_DEMO_DATA" | "EVENT_RETENTION_DAYS">> {}
+	interface ProcessEnv extends
+
+ StringifyValues<Pick<Cloudflare.Env, "MERCHANT_NAME" | "SEED_DEMO_DATA" | "EVENT_RETENTION_DAYS">> {}
 }
 
 // Begin runtime types
